@@ -2,7 +2,7 @@
   "id": "laendras-dice-of-middle-earth",
   "title": "Laendra's Dice of Middle-earth",
   "description": "Unofficial Tolkien-inspired fan project: The One Ring and Khazad-dûm seven-die collections, with preview-only filtering and configurable forge glow.",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "compatibility": {
     "minimum": "14",
     "maximum": "14"
@@ -27,6 +27,6 @@
     ]
   },
   "url": "https://github.com/deerbuster/laendras-dice-of-middle-earth",
-  "manifest": "https://github.com/deerbuster/laendras-dice-of-middle-earth/releases/latest/download/module.json",
-  "download": "https://github.com/deerbuster/laendras-dice-of-middle-earth/releases/download/v0.6.4/laendras-dice-of-middle-earth-v0.6.4.zip"
+  "manifest": "https://raw.githubusercontent.com/deerbuster/laendras-dice-of-middle-earth/main/module.json",
+  "download": "https://github.com/deerbuster/laendras-dice-of-middle-earth/releases/download/v0.6.5/laendras-dice-of-middle-earth-v0.6.5.zip"
 }

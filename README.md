@@ -6,7 +6,7 @@
 2. In Foundry Setup, open Add-on Modules > Install Module.
 3. Enter the manifest URL:
 
-   https://github.com/deerbuster/laendras-dice-of-middle-earth/releases/latest/download/module.json
+   https://raw.githubusercontent.com/deerbuster/laendras-dice-of-middle-earth/main/module.json
 
 4. Select Install, then enable Dice So Nice and **Laendra's Dice of Middle-earth** in your world.
 5. Open Dice So Nice's **3D Dice Settings > Appearance**, select Global, then choose **The One Ring** or **Khazad-dûm** under Dice Presets (Faces). Save your settings.
