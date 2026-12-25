@@ -1,3 +1,4 @@
+import {registerRivendell} from "./rivendell.mjs";
 import {registerKhazad} from "./khazad.mjs";
 import {configureFaceVisibility} from "./face-visibility.mjs";
 import {shape} from "./shape.mjs";
@@ -27,4 +28,5 @@ export async function register(dice3d, DiceSystem) {
     dice3d.addDicePreset({type,modelFile,system:SYSTEM_ID},shape);
   }
   registerKhazad(dice3d, DiceSystem, shape.name);
+  registerRivendell(dice3d, DiceSystem, shape.name);
 }

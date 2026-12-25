@@ -17,7 +17,7 @@ const system=calls.find(c=>c[0]==="system")[1];
 assert.equal(system.args[0],SYSTEM_ID);
 assert.equal(Object.keys(shape.rotationCombinations).length,190);
 const presets=calls.filter(c=>c[0]==="preset");
-assert.equal(presets.length,14);
+assert.equal(presets.length,21);
 const khazad=presets.find(c=>c[1].system===KHAZAD_SYSTEM_ID&&c[1].type==="d20");
 assert.equal(khazad[1].type,"d20");assert.equal(khazad[2],shape.name);
 assert.deepEqual(presets.filter(c=>c[1].system===KHAZAD_SYSTEM_ID).map(c=>c[1].type),[...KHAZAD_TYPES]);
@@ -47,4 +47,4 @@ for(const p of PRESETS){
  assert(shader.vertexShader.includes("_face_normal")&&shader.fragmentShader.includes("discard"));
 }
 await assert.rejects(register({...fake,addDiceShape:()=>false},DiceSystem),/rejected/);
-console.log("Fourteen-preset registration and material callback contract checks passed.");
+console.log("Twenty-one-preset registration and material callback contract checks passed.");

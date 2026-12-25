@@ -1,0 +1,26 @@
+import {ID, TITLE} from "./identity.mjs";
+import {shapes} from "./collection-shapes.mjs";
+export const RIVENDELL_SYSTEM_ID = ID + ".rivendell";
+export const RIVENDELL_TYPES = Object.freeze(["d4","d6","d8","d10","d100","d12","d20"]);
+export const RIVENDELL_MODEL = `modules/${ID}/assets/rivendell-d20-v070.glb`;
+
+export function applyMoonlight(type, material, appearance) {
+    if (!RIVENDELL_TYPES.includes(type) || !material.emissiveMap) return;
+    const setting = appearance?.systemSettings?.moonlight;
+    const intensity = setting == null || setting === "" ? 0.65 : Number(setting);
+    material.emissiveIntensity = Number.isFinite(intensity) ? Math.min(2, Math.max(0, intensity)) : 0.65;
+}
+export function registerRivendell(dice3d, DiceSystem, colliderName) {
+    const system = new DiceSystem(RIVENDELL_SYSTEM_ID, "Rivendell", "default", TITLE);
+    system.addSettingRange({id:"moonlight",name:"Moonlight shimmer",defaultValue:0.65,min:0,max:2,step:0.05});
+    system.registerProcessMaterialCallback(applyMoonlight);
+    dice3d.addSystem(system);
+    for (const type of RIVENDELL_TYPES) {
+        const shape = type === "d4" ? null : type === "d20" ? colliderName :
+            shapes[type === "d100" ? "d10" : type].name;
+        const modelFile = type === "d20" ? RIVENDELL_MODEL :
+            `modules/${ID}/assets/rivendell-${type}-v071.glb`;
+        dice3d.addDicePreset({type,modelFile,system:RIVENDELL_SYSTEM_ID},shape);
+    }
+    return system;
+}

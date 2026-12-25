@@ -1,4 +1,5 @@
 /** Verify the branded package identity and registration paths. */
+import {RIVENDELL_SYSTEM_ID} from "../scripts/rivendell.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +18,7 @@ assert.equal(SYSTEM_ID,ID+".one-ring");
 assert.equal(KHAZAD_SYSTEM_ID,ID+".khazad-dum");
 const shapes=new Set(),systems=new Set(),presets=[];
 class DiceSystem {
- constructor(id,name,mode,group){assert.equal(group,TITLE);assert.equal(name,id.endsWith(".one-ring")?"The One Ring":"Khazad-dûm");this.id=id;}
+ constructor(id,name,mode,group){assert.equal(group,TITLE);assert.equal(name,id.endsWith(".one-ring")?"The One Ring":id===RIVENDELL_SYSTEM_ID?"Rivendell":"Khazad-dûm");this.id=id;}
  addSettingRange(){} registerProcessMaterialCallback(){} registerBeforeShaderCompileCallback(){}
 }
 await register({
@@ -25,8 +26,8 @@ await register({
  addSystem(s){assert(s.id.startsWith(ID+"."));assert(!systems.has(s.id));systems.add(s.id);},
  addDicePreset(p,s){assert(systems.has(p.system));assert(s===null||shapes.has(s));assert(p.modelFile.startsWith("modules/"+ID+"/"));assert(fs.existsSync(path.join(root,p.modelFile.slice(("modules/"+ID+"/").length))));presets.push(p);}
 },DiceSystem);
-assert.equal(shapes.size,5);assert.equal(systems.size,2);assert.equal(presets.length,14);
+assert.equal(shapes.size,5);assert.equal(systems.size,3);assert.equal(presets.length,21);
 for(const system of systems){assert.deepEqual(filterPreviewConfig({appearance:{global:{system}}}).dieTypes,[...KHAZAD_TYPES]);}
 const old={appearance:{global:{system:"dice-of-middle-earth-d20-test.one-ring"}}};
 assert.strictEqual(filterPreviewConfig(old),old);
-console.log("Namespaced module, group, five colliders, two presets, 14 existing asset paths and old-ID isolation passed.");
+console.log("Namespaced module, group, five colliders, three systems, 21 existing asset paths and old-ID isolation passed.");
