@@ -10,5 +10,9 @@ with tempfile.TemporaryDirectory() as tmp,zipfile.ZipFile(sys.argv[1]) as z:
  for n,s in zip(d['sources'],d['sourcesContent']):
   if n.endswith(('/GLTFLoader.js','/BufferGeometryUtils.js','/SkeletonUtils.js')):
    p=package/n.split('node_modules/three/')[1];p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)
+ # Extract the genuine DicePreset class from the supplied DSN installation.
+ # Stubs are only for unrelated shader/asset hooks; model loading and its rotation are real.
+ preset=next(s for n,s in zip(d['sources'],d['sourcesContent']) if n.endswith('/DicePreset.js'))
+ (tmp/'DicePreset.mjs').write_text(preset.replace("import { ShaderUtils } from './ShaderUtils';","const ShaderUtils = {applyDiceSoNiceShader(){}};").replace("import { AssetsLoader } from '../AssetsLoader.js';","const AssetsLoader = {};"))
  script=tmp/'test-special.mjs';shutil.copy(base/'test-special.mjs',script)
  subprocess.run(['node',str(script),*[str(p.resolve()) for p in [base.parent]]],check=True)

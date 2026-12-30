@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {GLTFLoader} from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {Vector3,Box3} from 'three';
+import {DicePreset} from './DicePreset.mjs';
+globalThis.game={dice3d:{box:{anisotropy:1}}};
+globalThis.Hooks={callAll(){}};
 globalThis.self=globalThis;
 globalThis.createImageBitmap=async blob=>{
  const a=new Uint8Array(await blob.arrayBuffer());assert.deepEqual([...a.slice(0,8)],[137,80,78,71,13,10,26,10]);
@@ -33,23 +36,40 @@ for(const root of process.argv.slice(2)){
    }else assert.equal(p.shape,null);
    const raw=fs.readFileSync(file),g=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
    assert.equal(g.scene.children.length,1);
-   g.scene.updateMatrixWorld(true);
-   const box=new Box3().setFromObject(g.scene);
    if(p.type!=='df'){
+    // The raw GLB must be Z-thin, not Y-thin, before DicePreset's own +90° transform.
+    g.scene.updateMatrixWorld(true);
+    const rawBox=new Box3().setFromObject(g.scene);
+    assert(Math.abs(rawBox.max.z-4.5)<.02&&Math.abs(rawBox.min.z+4.5)<.02);
+    const preset=new DicePreset(p.type,'d2');
+    preset.setModel(file);
+    await preset.loadModel({load(_file,onLoad){queueMicrotask(()=>onLoad(g));}});
+    assert(preset.modelLoaded);
+    const model=preset.model.scene;model.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(model);
     assert(Math.abs(box.max.y-4.5)<.02);assert(Math.abs(box.min.y+4.5)<.02);assert(box.max.x<=90.01&&box.max.z<=90.01);
-    const caps=g.scene.children[0].children.filter(c=>c.name.startsWith('Scoring_cap'));
-    // Transparent sets have two extra clear crystal discs.
-    const actual=caps.filter(c=>c.material.name.startsWith('Readable_cap')||c.material.name.startsWith('Readable cap'));
+    const actual=[];
+    model.traverse(m=>{if(m.isMesh&&m.name.startsWith('Scoring_cap')&&(m.material.name.startsWith('Readable_cap')||m.material.name.startsWith('Readable cap')))actual.push(m);});
     assert.equal(actual.length,2);
     for(const m of actual){
-     const a=m.geometry.attributes.position;const y=a.getY(0);const target=p.type==='d2'?(y>0?'1':'2'):(y>0?'T':'H');
+     const a=m.geometry.attributes.position;const pos=new Vector3().fromBufferAttribute(a,0).applyMatrix4(m.matrixWorld);
+     const y=pos.y;const target=p.type==='d2'?(y>0?'1':'2'):(y>0?'T':'H');
+     assert(Math.abs(Math.abs(y)-4.5)<.02);
      assert(m.material.name.endsWith(target),m.material.name+' '+target);
-     assert(m.geometry.attributes.normal.getY(0)===(y>0?1:-1));
+     const normal=new Vector3().fromBufferAttribute(m.geometry.attributes.normal,0).transformDirection(m.matrixWorld);
+     assert(Math.abs(normal.y-(y>0?1:-1))<1e-6);
+     // Native cylinder 180° X face swap must exchange the scoring normals.
+     const flipped=normal.clone().applyAxisAngle(new Vector3(1,0,0),Math.PI);
+     assert(Math.abs(flipped.y+normal.y)<1e-6);
     }
-   }else assert(box.max.length()>50&&box.max.length()<110);
+   }else{
+    g.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(g.scene);
+    assert(box.max.length()>50&&box.max.length()<110);
+   }
    count++;
   }
  }
- console.log(manifest.title+': '+presets.length+' registered dice, '+expected*3+' new GLBs loaded, preview filter and scoring geometry verified.');
+ console.log(manifest.title+': '+presets.length+' registered dice, '+expected*3+' new GLBs loaded, preview filter, actual DSN model-load transform and scoring geometry verified.');
 }
 assert(count>0);

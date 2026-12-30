@@ -1,6 +1,7 @@
 """Expand an existing Laendra collection using its original d6 GLB as the source.
 Usage: python build_special.py MODULE_ROOT. Requires numpy, scipy, Pillow.
 Native DSN 6.4.6 cylinder: +Y is shape value 1, -Y is value 2.
+GLB coin authoring axis must be Z; DicePreset.loadModel rotates +90 degrees around X.
 Fate: 1/4 = minus, 2/5 = blank, 3/6 = plus.
 """
 import sys, copy, json, struct, io, math
@@ -205,6 +206,8 @@ def run(root):
   # name all new files consistently without changing source models.
   write(root/'assets'/f'{theme}-df-special.glb',j,b)
   for kind in ['d2','dc']:
-   j,b=medallion(path,theme,kind,blank,trans);write(root/'assets'/f'{theme}-{kind}-special.glb',j,b)
+   j,b=medallion(path,theme,kind,blank,trans)
+   from fix_coin_orientation import orient
+   orient(j);write(root/'assets'/f'{theme}-{kind}-special.glb',j,b)
   print(theme,'D2 DC DF',flush=True)
 if __name__=='__main__':run(Path(sys.argv[1]))
