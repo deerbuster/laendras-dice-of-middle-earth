@@ -9,10 +9,10 @@ class DiceSystem {constructor(id,name,mode,group){this.id=id;this.name=name;}add
 registerRivendell({addSystem(s){system=s;},addDicePreset(p,c){presets.push([p,c]);}},DiceSystem,shape.name);
 assert.equal(system.id,RIVENDELL_SYSTEM_ID);
 assert.equal(system.name,"Rivendell");
-assert.deepEqual(presets.map(([p])=>p.type),["d4","d6","d8","d10","d100","d12","d20"]);
+assert.deepEqual(presets.map(([p])=>p.type),[...RIVENDELL_TYPES]);
 for(const [p,collider] of presets){
  assert.equal(p.system,RIVENDELL_SYSTEM_ID);
- assert.equal(collider,p.type==="d4"?null:p.type==="d20"?shape.name:shapes[p.type==="d100"?"d10":p.type].name);
+ assert.equal(collider,["d2","dc","d4"].includes(p.type)?null:p.type==="d20"?shape.name:shapes[p.type==="df"?"d6":p.type==="d100"?"d10":p.type].name);
  assert(fs.existsSync(new URL("../"+p.modelFile.split("/").slice(2).join("/"),import.meta.url)));
  if(p.type==="d20")assert.equal(p.modelFile,RIVENDELL_MODEL);
 }
@@ -25,5 +25,5 @@ for(const kind of RIVENDELL_TYPES){
  applyMoonlight(kind,m,{systemSettings:{moonlight:0}});assert.equal(m.emissiveIntensity,0);
  applyMoonlight(kind,m,{systemSettings:{moonlight:5}});assert.equal(m.emissiveIntensity,2);
 }
-applyMoonlight("d2",m,{systemSettings:{moonlight:0}});assert.equal(m.emissiveIntensity,2);
+applyMoonlight("d3",m,{systemSettings:{moonlight:0}});assert.equal(m.emissiveIntensity,2);
 console.log("Rivendell full collection registration, collider, preview isolation and moonlight setting passed");

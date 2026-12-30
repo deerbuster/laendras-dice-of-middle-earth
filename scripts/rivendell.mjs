@@ -1,7 +1,7 @@
 import {ID, TITLE} from "./identity.mjs";
 import {shapes} from "./collection-shapes.mjs";
 export const RIVENDELL_SYSTEM_ID = ID + ".rivendell";
-export const RIVENDELL_TYPES = Object.freeze(["d4","d6","d8","d10","d100","d12","d20"]);
+export const RIVENDELL_TYPES = Object.freeze(["d2","dc","d4","d6","df","d8","d10","d100","d12","d20"]);
 export const RIVENDELL_MODEL = `modules/${ID}/assets/rivendell-d20-v070.glb`;
 
 export function applyMoonlight(type, material, appearance) {
@@ -16,10 +16,10 @@ export function registerRivendell(dice3d, DiceSystem, colliderName) {
     system.registerProcessMaterialCallback(applyMoonlight);
     dice3d.addSystem(system);
     for (const type of RIVENDELL_TYPES) {
-        const shape = type === "d4" ? null : type === "d20" ? colliderName :
-            shapes[type === "d100" ? "d10" : type].name;
+        const shape = ["d2","dc","d4"].includes(type) ? null : type === "d20" ? colliderName :
+            shapes[type === "df" ? "d6" : type === "d100" ? "d10" : type].name;
         const modelFile = type === "d20" ? RIVENDELL_MODEL :
-            `modules/${ID}/assets/rivendell-${type}-v071.glb`;
+            `modules/${ID}/assets/rivendell-${type}-${["d2","dc","df"].includes(type)?"special":"v071"}.glb`;
         dice3d.addDicePreset({type,modelFile,system:RIVENDELL_SYSTEM_ID},shape);
     }
     return system;

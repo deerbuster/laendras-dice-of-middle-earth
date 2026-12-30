@@ -8,14 +8,17 @@ import {ID,TITLE} from "./identity.mjs";
 export {ID};
 export const SYSTEM_ID = ID + ".one-ring";
 export const PRESETS = [
+  {type:"d2",shape:null},
+  {type:"dc",shape:null},
   {type:"d4",shape:null},
   {type:"d6",shape:shapes.d6.name},
+  {type:"df",shape:shapes.d6.name},
   {type:"d8",shape:shapes.d8.name},
   {type:"d10",shape:shapes.d10.name},
   {type:"d100",shape:shapes.d10.name},
   {type:"d12",shape:shapes.d12.name},
   {type:"d20",shape:shape.name}
-].map(p=>({...p,modelFile:`modules/${ID}/assets/one-ring-${p.type}-v072.glb`}));
+].map(p=>({...p,modelFile:`modules/${ID}/assets/one-ring-${p.type}-${["d2","dc","df"].includes(p.type)?"special":"v072"}.glb`}));
 export async function register(dice3d, DiceSystem) {
   if (typeof dice3d.addDiceShape !== "function") throw new Error("Dice So Nice custom physics API unavailable.");
   for (const s of [shape,...Object.values(shapes)]) {

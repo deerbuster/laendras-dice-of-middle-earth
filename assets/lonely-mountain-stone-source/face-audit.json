@@ -1,0 +1,122 @@
+[
+  {
+    "value": 1,
+    "glyph_pixels": 3873,
+    "minimum_edge_px": 92.81666666666666,
+    "font_size": 305
+  },
+  {
+    "value": 2,
+    "glyph_pixels": 5572,
+    "minimum_edge_px": 93.91666666666666,
+    "font_size": 305
+  },
+  {
+    "value": 3,
+    "glyph_pixels": 6504,
+    "minimum_edge_px": 68.08333333333333,
+    "font_size": 305
+  },
+  {
+    "value": 4,
+    "glyph_pixels": 6554,
+    "minimum_edge_px": 77.68333333333334,
+    "font_size": 305
+  },
+  {
+    "value": 5,
+    "glyph_pixels": 6450,
+    "minimum_edge_px": 62.75000000000001,
+    "font_size": 305
+  },
+  {
+    "value": 6,
+    "glyph_pixels": 8534,
+    "minimum_edge_px": 59.18333333333334,
+    "font_size": 305
+  },
+  {
+    "value": 7,
+    "glyph_pixels": 6149,
+    "minimum_edge_px": 61.149999999999984,
+    "font_size": 305
+  },
+  {
+    "value": 8,
+    "glyph_pixels": 10307,
+    "minimum_edge_px": 80.25,
+    "font_size": 305
+  },
+  {
+    "value": 9,
+    "glyph_pixels": 8497,
+    "minimum_edge_px": 65.98333333333333,
+    "font_size": 305
+  },
+  {
+    "value": 10,
+    "glyph_pixels": 8933,
+    "minimum_edge_px": 42.94999999999999,
+    "font_size": 272
+  },
+  {
+    "value": 11,
+    "glyph_pixels": 6282,
+    "minimum_edge_px": 60.28333333333333,
+    "font_size": 272
+  },
+  {
+    "value": 12,
+    "glyph_pixels": 7580,
+    "minimum_edge_px": 53.61666666666666,
+    "font_size": 272
+  },
+  {
+    "value": 13,
+    "glyph_pixels": 8273,
+    "minimum_edge_px": 35.85,
+    "font_size": 272
+  },
+  {
+    "value": 14,
+    "glyph_pixels": 8373,
+    "minimum_edge_px": 33.550000000000004,
+    "font_size": 272
+  },
+  {
+    "value": 15,
+    "glyph_pixels": 8308,
+    "minimum_edge_px": 33.58333333333336,
+    "font_size": 272
+  },
+  {
+    "value": 16,
+    "glyph_pixels": 9817,
+    "minimum_edge_px": 29.516666666666687,
+    "font_size": 272
+  },
+  {
+    "value": 17,
+    "glyph_pixels": 8030,
+    "minimum_edge_px": 32.01666666666668,
+    "font_size": 272
+  },
+  {
+    "value": 18,
+    "glyph_pixels": 11369,
+    "minimum_edge_px": 48.716666666666676,
+    "font_size": 272
+  },
+  {
+    "value": 20,
+    "glyph_pixels": 10231,
+    "minimum_edge_px": 29.04999999999999,
+    "font_size": 272
+  },
+  {
+    "value": 19,
+    "glyph_pixels": 9703,
+    "minimum_edge_px": 26.683333333333337,
+    "font_size": 272
+  }
+]

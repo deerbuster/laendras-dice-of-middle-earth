@@ -1,0 +1,24 @@
+Opaque landmark collections (0.9.0)
+The Shire and Lonely Mountain each have all seven dice in v090.
+The two Foundry-approved v090 d20 assets are byte-for-byte unchanged.
+The other three collections retain their original registered GLBs.
+The new designs are solid opaque stone, with original engraved motifs and four
+embedded PBR maps; emissive maps are intentionally black. The obsolete interior
+glow controls are removed only for these two collections.
+Build: python tools/build_landmark_stone.py (d20)
+       python tools/build_landmark_stone_collection.py (other six shapes)
+Requires Python, NumPy, SciPy, Pillow, Cormorant Garamond Bold (DejaVu Serif Bold
+fallback), and the existing collider tables. Source font is rasterized, not distributed.
+D8 reuses the approved d20 face art. D4 uses native vertex scoring; d10 and d100
+use the shared collider and display 0-9 and 00-90 respectively.
+Render: blender -b -t 6 --python tools/render_landmark_stone_collection.py -- shire
+        blender -b -t 6 --python tools/render_landmark_stone_collection.py -- lonely-mountain
+Tests: node tools/test.mjs
+       node tools/test_namespace.mjs
+       node tools/test-preview-filter.mjs
+       node tools/test_landmarks.mjs
+       python tools/test_landmark_stone_collection.py
+       python tools/verify_dsn_loader.py /path/to/dice-so-nice-6.4.6.zip
+The real-loader Node test uses a bitmap-dimension shim, not browser GPU rendering.
+Pillow decodes all embedded PNGs. Live Foundry checks: small-size readability,
+lighting, simultaneous percentile dice and performance.

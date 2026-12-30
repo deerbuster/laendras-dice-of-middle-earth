@@ -17,7 +17,7 @@ const system=calls.find(c=>c[0]==="system")[1];
 assert.equal(system.args[0],SYSTEM_ID);
 assert.equal(Object.keys(shape.rotationCombinations).length,190);
 const presets=calls.filter(c=>c[0]==="preset");
-assert.equal(presets.length,35);
+assert.equal(presets.length,50);
 const khazad=presets.find(c=>c[1].system===KHAZAD_SYSTEM_ID&&c[1].type==="d20");
 assert.equal(khazad[1].type,"d20");assert.equal(khazad[2],shape.name);
 assert.deepEqual(presets.filter(c=>c[1].system===KHAZAD_SYSTEM_ID).map(c=>c[1].type),[...KHAZAD_TYPES]);
@@ -25,14 +25,14 @@ for(const type of KHAZAD_TYPES){
  const k=presets.find(c=>c[1].system===KHAZAD_SYSTEM_ID&&c[1].type===type);
  const o=presets.find(c=>c[1].system===SYSTEM_ID&&c[1].type===type);
  assert.equal(k[2],o[2]);
- assert(k[1].modelFile.includes(`khazad-dum-${type}-v`));
+ assert(k[1].modelFile.includes(`khazad-dum-${type}-`));
 }
 const ks=calls.filter(c=>c[0]==="system")[1][1];assert.equal(ks.setting.id,"forgeGlow");
 const m={emissiveMap:{}};applyForgeGlow("d20",m,{systemSettings:{forgeGlow:0}});assert.equal(m.emissiveIntensity,0);
 applyForgeGlow("d20",m,{systemSettings:{forgeGlow:10}});assert.equal(m.emissiveIntensity,2);
 applyForgeGlow("d20",m,{});assert.equal(m.emissiveIntensity,.8);
 for (const type of KHAZAD_TYPES) {applyForgeGlow(type,m,{systemSettings:{forgeGlow:1.4}});assert.equal(m.emissiveIntensity,1.4);}
-applyForgeGlow("d2",m,{systemSettings:{forgeGlow:0}});assert.equal(m.emissiveIntensity,1.4);
+applyForgeGlow("d3",m,{systemSettings:{forgeGlow:0}});assert.equal(m.emissiveIntensity,1.4);
 assert.equal(presets.find(c=>c[1].type==="d4")[2],null);
 assert.equal(presets.find(c=>c[1].type==="d100")[2],shapes.d10.name);
 for(const p of PRESETS){
@@ -47,4 +47,4 @@ for(const p of PRESETS){
  assert(shader.vertexShader.includes("_face_normal")&&shader.fragmentShader.includes("discard"));
 }
 await assert.rejects(register({...fake,addDiceShape:()=>false},DiceSystem),/rejected/);
-console.log("Thirty-five-preset registration and material callback contract checks passed.");
+console.log("Fifty-preset registration and material callback contract checks passed.");

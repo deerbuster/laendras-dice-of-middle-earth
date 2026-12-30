@@ -27,8 +27,8 @@ await register({
  addSystem(s){assert(s.id.startsWith(ID+"."));assert(!systems.has(s.id));systems.add(s.id);},
  addDicePreset(p,s){assert(systems.has(p.system));assert(s===null||shapes.has(s));assert(p.modelFile.startsWith("modules/"+ID+"/"));assert(fs.existsSync(path.join(root,p.modelFile.slice(("modules/"+ID+"/").length))));presets.push(p);}
 },DiceSystem);
-assert.equal(shapes.size,5);assert.equal(systems.size,5);assert.equal(presets.length,35);
+assert.equal(shapes.size,5);assert.equal(systems.size,5);assert.equal(presets.length,50);
 for(const system of systems){assert.deepEqual(filterPreviewConfig({appearance:{global:{system}}}).dieTypes,[...(LANDMARKS.some(p=>p.systemId===system)?LANDMARK_TYPES:KHAZAD_TYPES)]);}
 const old={appearance:{global:{system:"dice-of-middle-earth-d20-test.one-ring"}}};
 assert.strictEqual(filterPreviewConfig(old),old);
-console.log("Namespaced module, group, five colliders, five systems, 35 existing asset paths and old-ID isolation passed.");
+console.log("Namespaced module, group, five colliders, five systems, 50 existing asset paths and old-ID isolation passed.");

@@ -1,7 +1,7 @@
 import {ID,TITLE} from "./identity.mjs";
 import {shapes} from "./collection-shapes.mjs";
 export const KHAZAD_SYSTEM_ID = ID + ".khazad-dum";
-export const KHAZAD_TYPES = Object.freeze(["d4","d6","d8","d10","d100","d12","d20"]);
+export const KHAZAD_TYPES = Object.freeze(["d2","dc","d4","d6","df","d8","d10","d100","d12","d20"]);
 export const KHAZAD_MODEL = `modules/${ID}/assets/khazad-dum-d20-v051.glb`;
 
 export function applyForgeGlow(type, material, appearance) {
@@ -17,10 +17,10 @@ export function registerKhazad(dice3d, DiceSystem, colliderName) {
     dice3d.addSystem(system);
     // Match the proven standard/native and custom One Ring collider shapes.
     for (const type of KHAZAD_TYPES) {
-        const shape = type === "d4" ? null : type === "d20" ? colliderName :
-            shapes[type === "d100" ? "d10" : type].name;
+        const shape = ["d2","dc","d4"].includes(type) ? null : type === "d20" ? colliderName :
+            shapes[type === "df" ? "d6" : type === "d100" ? "d10" : type].name;
         const modelFile = type === "d20" ? KHAZAD_MODEL :
-            `modules/${ID}/assets/khazad-dum-${type}-v060.glb`;
+            `modules/${ID}/assets/khazad-dum-${type}-${["d2","dc","df"].includes(type)?"special":"v060"}.glb`;
         dice3d.addDicePreset({type,modelFile,system:KHAZAD_SYSTEM_ID},shape);
     }
     return system;

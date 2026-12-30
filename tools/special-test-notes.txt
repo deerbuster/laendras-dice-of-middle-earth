@@ -1,0 +1,6 @@
+D2: numeric 1 and 2 (native DSN d2 shape).
+DC: T/0 on the +Y cap, H/1 on the -Y cap (native DSN coin values).
+DF: two minus, two blank, two plus faces, using the pre-existing D6 collider and native Fate value mapping.
+Tested: real DSN 6.4.6 GLTFLoader parses every new model, registered systems and paths, shape compatibility, preview whitelist, disc cap placement. All original GLB files are byte-for-byte unchanged from the available source packages.
+Still requires Foundry testing: render appearance, transparent medallion interiors, readability, glow, actual roll orientation and match between chat result and top face for /r 1d2, /r 1dc, and /r 4df. Verify preview selection with Show more dice types enabled/disabled.
+These models were validated by the DSN 6.4.6 GLTFLoader; actual Foundry roll rendering requires in-world testing.
