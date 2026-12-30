@@ -1,0 +1,34 @@
+Landmark collections - developer notes
+======================================
+The Shire and The Lonely Mountain each include d4, d6, d8, d10, d100,
+d12 and d20. The d20 GLBs are the user-approved originals from v0.8.0-test.1.
+
+From the module root:
+  python tools/build_landmark_collection.py
+Requires Python 3, NumPy and SciPy. The build reads the approved d20 GLBs,
+retains their interior model meshes and materials, and fits them to each
+native die geometry using rigid rotation, uniform scale and translation.
+It uses original One Ring geometry as the template for frames and numerals.
+The d20 files are not modified. To regenerate the d20 masters, if needed:
+  python tools/build_landmark_d20.py
+Rebuilding the masters is not required for the collection build.
+No external assets or Blender are needed to build the GLBs.
+
+Optional offline previews (Blender 4.x):
+  blender -b -t 10 --python tools/render_landmark_collection.py -- shire
+  blender -b -t 10 --python tools/render_landmark_collection.py -- lonely-mountain
+Create the docs directory first if absent. These previews emulate the
+rear-facing numeral mask using temporary GLB copies. They are not Foundry
+screenshots; lighting and optical effects may differ.
+
+Run:
+  node tools/test.mjs
+  node tools/test_namespace.mjs
+  node tools/test-preview-filter.mjs
+  node tools/test_landmarks.mjs
+  python tools/verify_dsn_loader.py /path/to/dice-so-nice-6.4.6.zip
+
+Live Foundry checks still required: visibility of every shape, scoring
+(including d4 and percentile rolls), rear-facing numeral suppression during
+rotation, readability under scene lighting, transparency, glow controls,
+and GPU performance with multiple dice.

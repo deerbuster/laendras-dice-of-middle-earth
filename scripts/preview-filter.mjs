@@ -1,10 +1,11 @@
+import {LANDMARKS,LANDMARK_TYPES} from "./landmarks.mjs";
 import {RIVENDELL_SYSTEM_ID, RIVENDELL_TYPES} from "./rivendell.mjs";
 import {KHAZAD_SYSTEM_ID, KHAZAD_TYPES} from "./khazad.mjs";
 import {ID, SYSTEM_ID, PRESETS} from "./register.mjs";
 
 export const SETTING = "hideUnthemedPreviewDice";
 export const COLLECTION_TYPES = Object.freeze(PRESETS.map(p => p.type));
-const collectionTypes = new Map([[SYSTEM_ID, COLLECTION_TYPES], [KHAZAD_SYSTEM_ID, KHAZAD_TYPES], [RIVENDELL_SYSTEM_ID, RIVENDELL_TYPES]]);
+const collectionTypes = new Map([[SYSTEM_ID, COLLECTION_TYPES], [KHAZAD_SYSTEM_ID, KHAZAD_TYPES], [RIVENDELL_SYSTEM_ID, RIVENDELL_TYPES], ...LANDMARKS.map(p=>[p.systemId,LANDMARK_TYPES])]);
 const installed = new WeakSet();
 
 /**
@@ -68,7 +69,7 @@ export function installPreviewFilter(app, enabled = () => true, report = console
 export function registerPreviewFilter() {
     game.settings.register(ID, SETTING, {
         name: "Show only matching dice in preview",
-        hint: "When The One Ring, Khazad-dûm or Rivendell is the global dice preset, hide unthemed dice in the 3D appearance preview only. All dice stay available for rolls and other presets. Reopen 3D Dice Settings after changing this option.",
+        hint: "When a Middle-earth collection is the global dice preset, hide unthemed dice in the 3D appearance preview only. All dice stay available for rolls and other presets. Reopen 3D Dice Settings after changing this option.",
         scope: "client",
         config: true,
         type: Boolean,

@@ -52,3 +52,7 @@ with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(sys.argv[1]) as z:
     script=tmp/"test_rivendell_collection_loader.mjs"
     shutil.copyfile(root/"tools/test_rivendell_collection_loader.mjs",script)
     subprocess.run(["node",str(script),str(root),str(native_path)],check=True)
+
+    script=tmp/"test_landmark_loader.mjs"
+    shutil.copyfile(root/"tools/test_landmark_loader.mjs",script)
+    subprocess.run(["node",str(script),str(root),str(native_path)],check=True)

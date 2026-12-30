@@ -1,0 +1,1062 @@
+{
+  "shire-d4": {
+    "theme": "shire",
+    "type": "d4",
+    "scale": 0.8205162006056562,
+    "rotation": [
+      [
+        0.8348524583557313,
+        0.3970136058674265,
+        -0.3813155773549447
+      ],
+      [
+        0.5350321007879392,
+        -0.7481434638713704,
+        0.39245637794918253
+      ],
+      [
+        -0.12946823511516564,
+        -0.5316592463436433,
+        -0.8370044336044301
+      ]
+    ],
+    "translation": [
+      0.42678482514550037,
+      0.9959453627640692,
+      1.2168459719268376
+    ],
+    "ornaments": 12,
+    "faces": [
+      {
+        "face": 0,
+        "value": 2,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.856109051802399
+      },
+      {
+        "face": 1,
+        "value": 4,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.814219622645531
+      },
+      {
+        "face": 2,
+        "value": 3,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.814219622645531
+      },
+      {
+        "face": 3,
+        "value": 1,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.8142196226455383
+      }
+    ]
+  },
+  "shire-d6": {
+    "theme": "shire",
+    "type": "d6",
+    "scale": 0.8557252538260125,
+    "rotation": [
+      [
+        -0.0697560093484143,
+        -0.9951336688773891,
+        0.06959224257351364
+      ],
+      [
+        -0.4987819675954097,
+        0.0952088454379388,
+        0.8614823414046432
+      ],
+      [
+        -0.8639158801419473,
+        0.02538221458032198,
+        -0.5029961184955237
+      ]
+    ],
+    "translation": [
+      -3.0528043942324317,
+      -5.097658703713743e-07,
+      9.0
+    ],
+    "ornaments": 48,
+    "faces": [
+      {
+        "face": 0,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 1,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 2,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 3,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 4,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 5,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      }
+    ]
+  },
+  "shire-d8": {
+    "theme": "shire",
+    "type": "d8",
+    "scale": 0.8711659799390427,
+    "rotation": [
+      [
+        0.6651106420179155,
+        -0.6522257575547322,
+        -0.3636336000106036
+      ],
+      [
+        -0.040273581222650394,
+        -0.5175801170785155,
+        0.8546864109487717
+      ],
+      [
+        -0.7456580131199682,
+        -0.5538162001848137,
+        -0.3705155109881846
+      ]
+    ],
+    "translation": [
+      2.7977698167484597,
+      2.7977701141177365,
+      10.0
+    ],
+    "ornaments": 48,
+    "faces": [
+      {
+        "face": 0,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 12.032926087883538
+      },
+      {
+        "face": 1,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 9.100226097325503
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 8.99208259780577
+      },
+      {
+        "face": 3,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 8.612585206902448
+      },
+      {
+        "face": 4,
+        "value": 7,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 7.6820490234440655
+      },
+      {
+        "face": 5,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 15.20240058127439,
+        "minOpeningClearance": 9.040172590654652
+      },
+      {
+        "face": 6,
+        "value": 8,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 11.109076359332022
+      },
+      {
+        "face": 7,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 11.214248447191736
+      }
+    ]
+  },
+  "shire-d10": {
+    "theme": "shire",
+    "type": "d10",
+    "scale": 0.9496951089769268,
+    "rotation": [
+      [
+        -0.3118664400437051,
+        -0.1433311623263905,
+        0.9392526292114554
+      ],
+      [
+        -0.6542661447698791,
+        0.749230254552567,
+        -0.10290693597156232
+      ],
+      [
+        -0.688966715729015,
+        -0.6466144164564082,
+        -0.32743649926102136
+      ]
+    ],
+    "translation": [
+      0.5651674355655069,
+      -1.7394058999630455,
+      9.0
+    ],
+    "ornaments": 80,
+    "faces": [
+      {
+        "face": 0,
+        "value": 8,
+        "labelScale": 0.82,
+        "upShift": 16.611839677139553,
+        "minOpeningClearance": 10.382502953855791
+      },
+      {
+        "face": 1,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 16.61183906657938,
+        "minOpeningClearance": 7.551708854409611
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 16.611838944565307,
+        "minOpeningClearance": 8.533518274555167
+      },
+      {
+        "face": 3,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 16.611839158115885,
+        "minOpeningClearance": 10.980860263899679
+      },
+      {
+        "face": 4,
+        "value": 10,
+        "labelScale": 0.82,
+        "upShift": 16.611839345869257,
+        "minOpeningClearance": 11.17104359955383
+      },
+      {
+        "face": 5,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 16.611838591382526,
+        "minOpeningClearance": 11.390567908560207
+      },
+      {
+        "face": 6,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 16.611839664019236,
+        "minOpeningClearance": 8.599078323474501
+      },
+      {
+        "face": 7,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 16.611839158115885,
+        "minOpeningClearance": 8.981107596912501
+      },
+      {
+        "face": 8,
+        "value": 9,
+        "labelScale": 0.82,
+        "upShift": 16.611839677139553,
+        "minOpeningClearance": 5.7717071944683624
+      },
+      {
+        "face": 9,
+        "value": 7,
+        "labelScale": 0.82,
+        "upShift": 16.611838363698688,
+        "minOpeningClearance": 7.487013117674476
+      }
+    ]
+  },
+  "shire-d100": {
+    "theme": "shire",
+    "type": "d100",
+    "scale": 0.9496951089769269,
+    "rotation": [
+      [
+        0.6368732409405603,
+        -0.3244291480517702,
+        -0.6993841597207286
+      ],
+      [
+        0.34600193582036737,
+        -0.6903879520422858,
+        0.6353323036674724
+      ],
+      [
+        -0.688966715729015,
+        -0.646614416456408,
+        -0.32743649926102136
+      ]
+    ],
+    "translation": [
+      0.5651670757089777,
+      1.739406016887516,
+      9.0
+    ],
+    "ornaments": 80,
+    "faces": [
+      {
+        "face": 0,
+        "value": 8,
+        "labelScale": 0.9,
+        "upShift": 8.44889415036929,
+        "minOpeningClearance": 0.3500004188670687
+      },
+      {
+        "face": 1,
+        "value": 6,
+        "labelScale": 0.9,
+        "upShift": 11.55977940711821,
+        "minOpeningClearance": 0.3500002507950839
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.9,
+        "upShift": 7.877443818234084,
+        "minOpeningClearance": 0.3500000967060828
+      },
+      {
+        "face": 3,
+        "value": 4,
+        "labelScale": 0.9,
+        "upShift": 9.414499595425193,
+        "minOpeningClearance": 0.3499983379520728
+      },
+      {
+        "face": 4,
+        "value": 10,
+        "labelScale": 0.9,
+        "upShift": 10.237739207333522,
+        "minOpeningClearance": 0.3499992240627563
+      },
+      {
+        "face": 5,
+        "value": 1,
+        "labelScale": 0.9,
+        "upShift": 11.131413929111538,
+        "minOpeningClearance": 0.3500001693054955
+      },
+      {
+        "face": 6,
+        "value": 3,
+        "labelScale": 0.9,
+        "upShift": 7.909431619589899,
+        "minOpeningClearance": 0.3500007863529504
+      },
+      {
+        "face": 7,
+        "value": 5,
+        "labelScale": 0.9,
+        "upShift": 7.976949141771454,
+        "minOpeningClearance": 0.3499984027505789
+      },
+      {
+        "face": 8,
+        "value": 9,
+        "labelScale": 0.9,
+        "upShift": 9.074235830404408,
+        "minOpeningClearance": 0.3500001725223214
+      },
+      {
+        "face": 9,
+        "value": 7,
+        "labelScale": 0.9,
+        "upShift": 7.600990106606055,
+        "minOpeningClearance": 0.35000027033385095
+      }
+    ]
+  },
+  "shire-d12": {
+    "theme": "shire",
+    "type": "d12",
+    "scale": 1.1010349066205127,
+    "rotation": [
+      [
+        -0.4099488755544607,
+        -0.7543854219290952,
+        -0.5126836789020051
+      ],
+      [
+        0.1918727187768411,
+        -0.6208340632212989,
+        0.7600986289510824
+      ],
+      [
+        -0.8916988164289646,
+        0.21323156690554276,
+        0.39925620803462825
+      ]
+    ],
+    "translation": [
+      2.945806044911241,
+      -9.0,
+      6.973459342186402
+    ],
+    "ornaments": 120,
+    "faces": [
+      {
+        "face": 0,
+        "value": 1,
+        "labelScale": 0.86,
+        "upShift": 12.268310236547096,
+        "minOpeningClearance": 13.284456532173042
+      },
+      {
+        "face": 1,
+        "value": 2,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 10.937270035520307
+      },
+      {
+        "face": 2,
+        "value": 6,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449111,
+        "minOpeningClearance": 11.558337326136655
+      },
+      {
+        "face": 3,
+        "value": 5,
+        "labelScale": 0.86,
+        "upShift": 12.268310412633177,
+        "minOpeningClearance": 10.291852999966814
+      },
+      {
+        "face": 4,
+        "value": 9,
+        "labelScale": 0.86,
+        "upShift": 12.268310555589595,
+        "minOpeningClearance": 10.064782312941528
+      },
+      {
+        "face": 5,
+        "value": 3,
+        "labelScale": 0.86,
+        "upShift": 12.268310504516583,
+        "minOpeningClearance": 10.871550710734862
+      },
+      {
+        "face": 6,
+        "value": 11,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 6.685629009738747
+      },
+      {
+        "face": 7,
+        "value": 7,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449111,
+        "minOpeningClearance": 9.467460104786344
+      },
+      {
+        "face": 8,
+        "value": 12,
+        "labelScale": 0.86,
+        "upShift": 12.268310504516583,
+        "minOpeningClearance": 6.4232687828375745
+      },
+      {
+        "face": 9,
+        "value": 4,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 11.562715273451705
+      },
+      {
+        "face": 10,
+        "value": 10,
+        "labelScale": 0.86,
+        "upShift": 12.268310366691473,
+        "minOpeningClearance": 5.805561138906697
+      },
+      {
+        "face": 11,
+        "value": 8,
+        "labelScale": 0.86,
+        "upShift": 12.268310458574879,
+        "minOpeningClearance": 12.782784065372763
+      }
+    ]
+  },
+  "lonely-mountain-d4": {
+    "theme": "lonely-mountain",
+    "type": "d4",
+    "scale": 0.9447725469693197,
+    "rotation": [
+      [
+        0.8348524583557313,
+        0.3970136058674265,
+        -0.3813155773549447
+      ],
+      [
+        0.5350321007879392,
+        -0.7481434638713704,
+        0.39245637794918253
+      ],
+      [
+        -0.12946823511516564,
+        -0.5316592463436433,
+        -0.8370044336044301
+      ]
+    ],
+    "translation": [
+      -5.197847806974694,
+      -6.9654758721146255,
+      5.197847003736095
+    ],
+    "ornaments": 24,
+    "faces": [
+      {
+        "face": 0,
+        "value": 2,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.856109051802399
+      },
+      {
+        "face": 1,
+        "value": 4,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.814219622645531
+      },
+      {
+        "face": 2,
+        "value": 3,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.814219622645531
+      },
+      {
+        "face": 3,
+        "value": 1,
+        "labelScale": 1,
+        "upShift": 0.0,
+        "minOpeningClearance": 2.8142196226455383
+      }
+    ]
+  },
+  "lonely-mountain-d6": {
+    "theme": "lonely-mountain",
+    "type": "d6",
+    "scale": 1.013973030721953,
+    "rotation": [
+      [
+        0.13067889590596565,
+        -0.9532264316556969,
+        -0.2725479703790592
+      ],
+      [
+        -0.4863870662377467,
+        -0.30118949712090765,
+        0.8201905319013945
+      ],
+      [
+        -0.8639158801419473,
+        0.02538221458032198,
+        -0.5029961184955237
+      ]
+    ],
+    "translation": [
+      -8.248516416339186,
+      4.1647437146053864e-07,
+      9.0
+    ],
+    "ornaments": 48,
+    "faces": [
+      {
+        "face": 0,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 1,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 2,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 3,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 4,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      },
+      {
+        "face": 5,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 12.89966506958008,
+        "minOpeningClearance": 11.987232208251953
+      }
+    ]
+  },
+  "lonely-mountain-d8": {
+    "theme": "lonely-mountain",
+    "type": "d8",
+    "scale": 0.9899296027897587,
+    "rotation": [
+      [
+        0.7679070318732579,
+        -0.5580245118855053,
+        -0.31452731921813476
+      ],
+      [
+        0.06252280863269205,
+        -0.42337887140928854,
+        0.9037926917412402
+      ],
+      [
+        -0.6375026970925556,
+        -0.7136938947329873,
+        -0.29022635273278774
+      ]
+    ],
+    "translation": [
+      -3.236391408271188,
+      -3.2363930654068582,
+      10.0
+    ],
+    "ornaments": 48,
+    "faces": [
+      {
+        "face": 0,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 12.032926087883538
+      },
+      {
+        "face": 1,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 9.100226097325503
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 8.99208259780577
+      },
+      {
+        "face": 3,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 8.612585206902448
+      },
+      {
+        "face": 4,
+        "value": 7,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 7.6820490234440655
+      },
+      {
+        "face": 5,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 15.20240058127439,
+        "minOpeningClearance": 9.040172590654652
+      },
+      {
+        "face": 6,
+        "value": 8,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 11.109076359332022
+      },
+      {
+        "face": 7,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 15.202400581274388,
+        "minOpeningClearance": 11.214248447191736
+      }
+    ]
+  },
+  "lonely-mountain-d10": {
+    "theme": "lonely-mountain",
+    "type": "d10",
+    "scale": 1.1075717682054131,
+    "rotation": [
+      [
+        -0.27115262633781057,
+        -0.09667647783367074,
+        0.9576689991138813
+      ],
+      [
+        -0.7795703789481307,
+        0.6056419001572175,
+        -0.15958669443478835
+      ],
+      [
+        -0.5645761928179183,
+        -0.7898427358706479,
+        -0.2395875103080169
+      ]
+    ],
+    "translation": [
+      -2.924279162773302,
+      9.0,
+      7.956209861254099
+    ],
+    "ornaments": 80,
+    "faces": [
+      {
+        "face": 0,
+        "value": 8,
+        "labelScale": 0.82,
+        "upShift": 16.611839677139553,
+        "minOpeningClearance": 10.382502953855791
+      },
+      {
+        "face": 1,
+        "value": 6,
+        "labelScale": 0.82,
+        "upShift": 16.61183906657938,
+        "minOpeningClearance": 7.551708854409611
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.82,
+        "upShift": 16.611838944565307,
+        "minOpeningClearance": 8.533518274555167
+      },
+      {
+        "face": 3,
+        "value": 4,
+        "labelScale": 0.82,
+        "upShift": 16.611839158115885,
+        "minOpeningClearance": 10.980860263899679
+      },
+      {
+        "face": 4,
+        "value": 10,
+        "labelScale": 0.82,
+        "upShift": 16.611839345869257,
+        "minOpeningClearance": 11.17104359955383
+      },
+      {
+        "face": 5,
+        "value": 1,
+        "labelScale": 0.82,
+        "upShift": 16.611838591382526,
+        "minOpeningClearance": 11.390567908560207
+      },
+      {
+        "face": 6,
+        "value": 3,
+        "labelScale": 0.82,
+        "upShift": 16.611839664019236,
+        "minOpeningClearance": 8.599078323474501
+      },
+      {
+        "face": 7,
+        "value": 5,
+        "labelScale": 0.82,
+        "upShift": 16.611839158115885,
+        "minOpeningClearance": 8.981107596912501
+      },
+      {
+        "face": 8,
+        "value": 9,
+        "labelScale": 0.82,
+        "upShift": 16.611839677139553,
+        "minOpeningClearance": 5.7717071944683624
+      },
+      {
+        "face": 9,
+        "value": 7,
+        "labelScale": 0.82,
+        "upShift": 16.611838363698688,
+        "minOpeningClearance": 7.487013117674476
+      }
+    ]
+  },
+  "lonely-mountain-d100": {
+    "theme": "lonely-mountain",
+    "type": "d100",
+    "scale": 1.1075717543576438,
+    "rotation": [
+      [
+        0.6775870546464546,
+        -0.2777744635590504,
+        -0.6809677898183026
+      ],
+      [
+        0.4713061699986192,
+        -0.5467995976469363,
+        0.6920120621306984
+      ],
+      [
+        -0.5645761928179183,
+        -0.7898427358706478,
+        -0.23958751030801698
+      ]
+    ],
+    "translation": [
+      -2.9242753694190955,
+      -9.0,
+      7.956209649891165
+    ],
+    "ornaments": 80,
+    "faces": [
+      {
+        "face": 0,
+        "value": 8,
+        "labelScale": 0.9,
+        "upShift": 8.44889415036929,
+        "minOpeningClearance": 0.3500004188670687
+      },
+      {
+        "face": 1,
+        "value": 6,
+        "labelScale": 0.9,
+        "upShift": 11.55977940711821,
+        "minOpeningClearance": 0.3500002507950839
+      },
+      {
+        "face": 2,
+        "value": 2,
+        "labelScale": 0.9,
+        "upShift": 7.877443818234084,
+        "minOpeningClearance": 0.3500000967060828
+      },
+      {
+        "face": 3,
+        "value": 4,
+        "labelScale": 0.9,
+        "upShift": 9.414499595425193,
+        "minOpeningClearance": 0.3499983379520728
+      },
+      {
+        "face": 4,
+        "value": 10,
+        "labelScale": 0.9,
+        "upShift": 10.237739207333522,
+        "minOpeningClearance": 0.3499992240627563
+      },
+      {
+        "face": 5,
+        "value": 1,
+        "labelScale": 0.9,
+        "upShift": 11.131413929111538,
+        "minOpeningClearance": 0.3500001693054955
+      },
+      {
+        "face": 6,
+        "value": 3,
+        "labelScale": 0.9,
+        "upShift": 7.909431619589899,
+        "minOpeningClearance": 0.3500007863529504
+      },
+      {
+        "face": 7,
+        "value": 5,
+        "labelScale": 0.9,
+        "upShift": 7.976949141771454,
+        "minOpeningClearance": 0.3499984027505789
+      },
+      {
+        "face": 8,
+        "value": 9,
+        "labelScale": 0.9,
+        "upShift": 9.074235830404408,
+        "minOpeningClearance": 0.3500001725223214
+      },
+      {
+        "face": 9,
+        "value": 7,
+        "labelScale": 0.9,
+        "upShift": 7.600990106606055,
+        "minOpeningClearance": 0.35000027033385095
+      }
+    ]
+  },
+  "lonely-mountain-d12": {
+    "theme": "lonely-mountain",
+    "type": "d12",
+    "scale": 1.2726378038440602,
+    "rotation": [
+      [
+        -0.4099488755544607,
+        -0.7543854219290952,
+        -0.5126836789020051
+      ],
+      [
+        0.1918727187768411,
+        -0.6208340632212989,
+        0.7600986289510824
+      ],
+      [
+        -0.8916988164289646,
+        0.21323156690554276,
+        0.39925620803462825
+      ]
+    ],
+    "translation": [
+      9.0,
+      -9.0,
+      8.999997595509212
+    ],
+    "ornaments": 120,
+    "faces": [
+      {
+        "face": 0,
+        "value": 1,
+        "labelScale": 0.86,
+        "upShift": 12.268310236547096,
+        "minOpeningClearance": 13.284456532173042
+      },
+      {
+        "face": 1,
+        "value": 2,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 10.937270035520307
+      },
+      {
+        "face": 2,
+        "value": 6,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449111,
+        "minOpeningClearance": 11.558337326136655
+      },
+      {
+        "face": 3,
+        "value": 5,
+        "labelScale": 0.86,
+        "upShift": 12.268310412633177,
+        "minOpeningClearance": 10.291852999966814
+      },
+      {
+        "face": 4,
+        "value": 9,
+        "labelScale": 0.86,
+        "upShift": 12.268310555589595,
+        "minOpeningClearance": 10.064782312941528
+      },
+      {
+        "face": 5,
+        "value": 3,
+        "labelScale": 0.86,
+        "upShift": 12.268310504516583,
+        "minOpeningClearance": 10.871550710734862
+      },
+      {
+        "face": 6,
+        "value": 11,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 6.685629009738747
+      },
+      {
+        "face": 7,
+        "value": 7,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449111,
+        "minOpeningClearance": 9.467460104786344
+      },
+      {
+        "face": 8,
+        "value": 12,
+        "labelScale": 0.86,
+        "upShift": 12.268310504516583,
+        "minOpeningClearance": 6.4232687828375745
+      },
+      {
+        "face": 9,
+        "value": 4,
+        "labelScale": 0.86,
+        "upShift": 12.268310522449108,
+        "minOpeningClearance": 11.562715273451705
+      },
+      {
+        "face": 10,
+        "value": 10,
+        "labelScale": 0.86,
+        "upShift": 12.268310366691473,
+        "minOpeningClearance": 5.805561138906697
+      },
+      {
+        "face": 11,
+        "value": 8,
+        "labelScale": 0.86,
+        "upShift": 12.268310458574879,
+        "minOpeningClearance": 12.782784065372763
+      }
+    ]
+  }
+}

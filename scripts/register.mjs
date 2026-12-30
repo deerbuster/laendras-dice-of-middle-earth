@@ -1,3 +1,4 @@
+import {registerLandmarks} from "./landmarks.mjs";
 import {registerRivendell} from "./rivendell.mjs";
 import {registerKhazad} from "./khazad.mjs";
 import {configureFaceVisibility} from "./face-visibility.mjs";
@@ -29,4 +30,5 @@ export async function register(dice3d, DiceSystem) {
   }
   registerKhazad(dice3d, DiceSystem, shape.name);
   registerRivendell(dice3d, DiceSystem, shape.name);
+  registerLandmarks(dice3d,DiceSystem,shape.name);
 }
