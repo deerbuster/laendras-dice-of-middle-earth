@@ -13,20 +13,21 @@ const shapeFor={d4:native,d6:shapes.d6,d8:shapes.d8,d10:shapes.d10,d100:shapes.d
 const baseScale={d4:1.2,d6:.9,d8:1,d10:.9,d100:.9,d12:.9,d20:1};
 let directed=0;
 for(const [kind,s] of Object.entries(shapeFor)){
- const file=path.join(root,'assets',`one-ring-${kind}-v${kind==='d20'?'033':'040'}.glb`);
+ const file=path.join(root,'assets',`one-ring-${kind}-v072.glb`);
  const raw=fs.readFileSync(file);
  const gltf=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
  assert.equal(gltf.scene.children.length,1);
- let meshes=0,masked=0,triangles=0,shell,ring=[];
+ let meshes=0,masked=0,triangles=0,shell,ring=[],frame=[];
  gltf.scene.children[0].clone().traverse(c=>{
    if(!c.isMesh)return;meshes++;triangles+=c.geometry.index.count/3;
    if(c.material.name.startsWith("Gold face numerals")||c.material.name.startsWith("One Ring dark numeral outline")){
       assert(c.geometry.getAttribute('_face_normal'));masked++;
    }
    if(c.material.name.startsWith("Clear faceted"))shell=c;
+   if(c.material.name.startsWith("One Ring |"))frame.push(c);
    if(c.material.name.startsWith("Ring |")||c.material.name.startsWith("Outer calligraphy")||c.material.name.startsWith("Inner calligraphy"))ring.push(c);
  });
- assert.equal(meshes,6);assert.equal(masked,2);assert.equal(ring.length,3);assert(shell&&shell.material.transmission===1);
+ assert.equal(meshes,9);assert.equal(frame.length,3);assert.equal(masked,2);assert.equal(ring.length,3);assert(shell&&shell.material.transmission===1);
  const v=s.vertices.map(a=>new Vector3(...a).normalize().multiplyScalar(100*baseScale[kind]));
  const normals=s.faces.map(f=>{
   const [a,b,c]=f.map(i=>v[i].clone());
@@ -42,6 +43,10 @@ for(const [kind,s] of Object.entries(shapeFor)){
   for(let k=0;k<planes.length;k++)maxShell=Math.max(maxShell,pos.dot(normals[k])-planes[k]);
  }
  assert(maxShell<.015,`${kind} crystal extends beyond collider: ${maxShell}`);
+ for(const m of frame){
+   const a=m.geometry.attributes.position;
+   for(let i=0;i<a.count;i++){pos.fromBufferAttribute(a,i);for(let k=0;k<planes.length;k++)assert(pos.dot(normals[k])-planes[k]<.015,"frame outside collider");}
+ }
  for(const m of ring){
   const a=m.geometry.attributes.position;
   for(let i=0;i<a.count;i++){
@@ -61,6 +66,6 @@ for(const [kind,s] of Object.entries(shapeFor)){
  }
  assert.equal(checked,s.faceValues.length*(s.faceValues.length-1));
  directed+=checked;
- console.log(`${kind}: 6 meshes, ${triangles.toLocaleString()} triangles; ring clearance ${minGap.toFixed(2)}; ${checked} directed swaps passed`);
+ console.log(`${kind}: ${meshes} meshes, ${triangles.toLocaleString()} triangles; ring clearance ${minGap.toFixed(2)}; ${checked} directed swaps passed`);
 }
 console.log(`All seven GLBs validated; ${directed} directed scoring rotations passed.`);

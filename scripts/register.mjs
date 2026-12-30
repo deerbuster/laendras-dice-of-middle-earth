@@ -14,7 +14,7 @@ export const PRESETS = [
   {type:"d100",shape:shapes.d10.name},
   {type:"d12",shape:shapes.d12.name},
   {type:"d20",shape:shape.name}
-].map(p=>({...p,modelFile:`modules/${ID}/assets/one-ring-${p.type}-v${p.type==="d20"?"033":"040"}.glb`}));
+].map(p=>({...p,modelFile:`modules/${ID}/assets/one-ring-${p.type}-v072.glb`}));
 export async function register(dice3d, DiceSystem) {
   if (typeof dice3d.addDiceShape !== "function") throw new Error("Dice So Nice custom physics API unavailable.");
   for (const s of [shape,...Object.values(shapes)]) {
