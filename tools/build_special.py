@@ -210,4 +210,6 @@ def run(root):
    from fix_coin_orientation import orient
    orient(j);write(root/'assets'/f'{theme}-{kind}-special.glb',j,b)
   print(theme,'D2 DC DF',flush=True)
+ from mint_coins import mint
+ mint(root)
 if __name__=='__main__':run(Path(sys.argv[1]))
