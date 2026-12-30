@@ -4,13 +4,13 @@ export function isFaceMaterial(material) {
     return (material.name ?? "").startsWith("Gold face numerals") || (material.name ?? "").startsWith(prefix) || /^(Ivy leaves \| revised|Erebor \| revised|One Ring \| revised rear-masked bevel)/.test(material.name ?? "");
 }
 export function markFaceMaterial(type, material) {
-    if (!["d2","dc","d4","d6","df","d8","d10","d100","d12","d20"].includes(type) || !isFaceMaterial(material)) return;
+    if (!["d2","dc","d4","d6","d3","df","d8","d10","d5","d100","d1000","d10000","d12","d14","d7","d16","d20","d24","d30"].includes(type) || !isFaceMaterial(material)) return;
     // Isolate this program from ordinary ring and glass materials, even before
     // DSN derives its shader-source hash during beforeShaderCompile.
     material.customProgramCacheKey = () => "laendras-dice-of-middle-earth.one-ring-face-mask-v033";
 }
 export function maskRearFaces(shader, material, type) {
-    if (!["d2","dc","d4","d6","df","d8","d10","d100","d12","d20"].includes(type) || !isFaceMaterial(material)) return;
+    if (!["d2","dc","d4","d6","d3","df","d8","d10","d5","d100","d1000","d10000","d12","d14","d7","d16","d20","d24","d30"].includes(type) || !isFaceMaterial(material)) return;
     const vertexAnchor = "#include <project_vertex>";
     const fragmentAnchor = "#include <clipping_planes_fragment>";
     if (!shader.vertexShader.includes(vertexAnchor) || !shader.fragmentShader.includes(fragmentAnchor)) {

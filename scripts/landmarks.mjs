@@ -1,6 +1,7 @@
+import {TYPES,isExtended,specialtyShape} from "./extended.mjs";
 import {shapes} from "./collection-shapes.mjs";
 import {ID,TITLE} from "./identity.mjs";
-export const LANDMARK_TYPES=Object.freeze(["d2","dc","d4","d6","df","d8","d10","d100","d12","d20"]);
+export const LANDMARK_TYPES=TYPES;
 export const LANDMARKS=Object.freeze([
   {key:"shire",name:"The Shire"},
   {key:"lonely-mountain",name:"The Lonely Mountain"}
@@ -11,8 +12,8 @@ export function registerLandmarks(dice3d,DiceSystem,colliderName) {
     const system=new DiceSystem(p.systemId,p.name,"default",TITLE);
     dice3d.addSystem(system);
     for(const type of LANDMARK_TYPES) {
-      const collider=["d2","dc","d4"].includes(type)?null:type==="d20"?colliderName:shapes[type==="df"?"d6":type==="d100"?"d10":type].name;
-      const modelFile=`modules/${ID}/assets/${p.key}-${type}-${["d2","dc","df"].includes(type)?"special":"v090"}.glb`;
+      const collider=isExtended(type)?specialtyShape(type,shapes):["d2","dc","d4"].includes(type)?null:type==="d20"?colliderName:shapes[type==="df"?"d6":type==="d100"?"d10":type].name;
+      const modelFile=`modules/${ID}/assets/${p.key}-${type}-${isExtended(type)?"extended":["d2","dc","df"].includes(type)?"special":"v090"}.glb`;
       dice3d.addDicePreset({type,system:p.systemId,modelFile},collider);
     }
   }

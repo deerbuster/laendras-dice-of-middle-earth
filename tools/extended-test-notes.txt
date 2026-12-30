@@ -1,0 +1,7 @@
+All 19 Dice So Nice 6.4.6 dice types are registered; D2, DC and DF models from the previous release are untouched.
+The 9 new models per collection were generated from native DSN scoring planes or existing custom D6/D10 colliders, with existing theme materials, original fitted inscriptions and original interior objects in transparent designs.
+Automated tests using the GLTFLoader and DicePreset loaded from the supplied DSN 6.4.6 archive check models, scoring normals, physical labels, UVs, coin orientation and preview registration:
+  python tools/verify_extended.py /path/to/dice-so-nice.zip
+In Foundry: enable Show more dice types, select each collection and verify previews; roll /r 1d3, 1d5, 1d7, 1d14, 1d16, 1d24, 1d30, 1d1000 and 1d10000 separately and compare the visible result with the chat result.
+For percentile tests also check all-zero digits and rolls combining multiple dice. Check animated rolls in your existing lighting settings. Runtime GPU rendering and manual rolls are not covered by the automated loader.
+The stable release uses the same runtime models and registration code as the user-approved test build.

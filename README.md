@@ -11,7 +11,7 @@
    ```
 
 4. Select **Install**, then enable Dice So Nice and **Laendra's Dice of Middle-earth** in your world.
-5. Open **3D Dice Settings > Appearance**, select **Global**, and choose a collection under **Dice Presets (Faces)**. Save your settings. If per-die appearance overrides exist, select the desired collection for those dice as well.
+5. Open **3D Dice Settings > Appearance**, select **Global**, and choose a collection under **Dice Pack** (called **Dice Presets (Faces)** in older versions). Enable **Show more dice types** to view all 19 supported dice types, then save your settings. If per-die appearance overrides exist, select the desired collection for those dice as well.
 
 ## Manual ZIP installation
 

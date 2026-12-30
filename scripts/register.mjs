@@ -1,3 +1,4 @@
+import {TYPES,EXTENDED_TYPES,specialtyShape} from "./extended.mjs";
 import {registerLandmarks} from "./landmarks.mjs";
 import {registerRivendell} from "./rivendell.mjs";
 import {registerKhazad} from "./khazad.mjs";
@@ -7,7 +8,7 @@ import {shapes} from "./collection-shapes.mjs";
 import {ID,TITLE} from "./identity.mjs";
 export {ID};
 export const SYSTEM_ID = ID + ".one-ring";
-export const PRESETS = [
+const originalPresets = [
   {type:"d2",shape:null},
   {type:"dc",shape:null},
   {type:"d4",shape:null},
@@ -19,6 +20,9 @@ export const PRESETS = [
   {type:"d12",shape:shapes.d12.name},
   {type:"d20",shape:shape.name}
 ].map(p=>({...p,modelFile:`modules/${ID}/assets/one-ring-${p.type}-${["d2","dc","df"].includes(p.type)?"special":"v072"}.glb`}));
+export const PRESETS = TYPES.map(type=>originalPresets.find(p=>p.type===type)??{
+ type,shape:specialtyShape(type,shapes),modelFile:`modules/${ID}/assets/one-ring-${type}-extended.glb`
+});
 export async function register(dice3d, DiceSystem) {
   if (typeof dice3d.addDiceShape !== "function") throw new Error("Dice So Nice custom physics API unavailable.");
   for (const s of [shape,...Object.values(shapes)]) {

@@ -12,7 +12,7 @@ globalThis.createImageBitmap=async blob=>{
  const a=new Uint8Array(await blob.arrayBuffer());assert.deepEqual([...a.slice(0,8)],[137,80,78,71,13,10,26,10]);
  const d=new DataView(a.buffer);return {width:d.getUint32(16),height:d.getUint32(20),close(){}};
 };
-let count=0;
+let count=0, collections=0;
 for(const root of process.argv.slice(2)){
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'module.json'),'utf8'));
  const {register}=await import(pathToFileURL(path.join(root,'scripts/register.mjs')).href);
@@ -21,10 +21,10 @@ for(const root of process.argv.slice(2)){
  class DiceSystem{constructor(id){this.id=id;} addSettingRange(){} registerProcessMaterialCallback(){} registerBeforeShaderCompileCallback(){}}
  await register({addSystem(s){systems.add(s.id)},addDiceShape(s){shapes.set(s.name,s);return true},addDicePreset(p,shape){presets.push({...p,shape})}},DiceSystem);
  const expected=manifest.id.includes('middle-earth')?5:manifest.id.includes('elona')?4:9;
- assert.equal(systems.size,expected);assert.equal(presets.length,expected*10);
+ assert.equal(systems.size,expected);collections+=expected;assert.equal(presets.length,expected*19);
  for(const system of systems){
-  const ps=presets.filter(p=>p.system===system);assert.equal(ps.length,10);
-  const expectedTypes=['d2','dc','d4','d6','df','d8','d10','d100','d12','d20'];
+  const ps=presets.filter(p=>p.system===system);assert.equal(ps.length,19);
+  const expectedTypes=['d2','dc','d4','d6','d3','df','d8','d10','d5','d100','d1000','d10000','d12','d14','d7','d16','d20','d24','d30'];
   assert.deepEqual(ps.map(p=>p.type),expectedTypes);
   assert.deepEqual(filterPreviewConfig({appearance:{global:{system}}}).dieTypes,expectedTypes);
   for(const p of ps){
